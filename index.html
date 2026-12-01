@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frohe Weihnachten ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c8102e;
+    --red-dark: #8b0a1f;
+    --gold: #f5c96a;
+    --gold-light: #fff1c9;
+    --green: #0f5132;
+    --night: #0b1a2e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Quicksand', sans-serif;
+    color: #fff;
+    background: radial-gradient(ellipse at top, #1d3557 0%, var(--night) 60%, #050c17 100%);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+
+  main {
+    position: relative; z-index: 2;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .step { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 420px; }
+  .step.active { display: flex; animation: fadeUp .9s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(3rem, 14vw, 4.5rem);
+    line-height: 1.1;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+    margin-bottom: 8px;
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+
+  .name { font-size: 1.3rem; font-weight: 600; color: var(--gold-light); margin-bottom: 28px; }
+
+  .letter {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(245,201,106,.35);
+    border-radius: 20px;
+    padding: 26px 22px;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 40px rgba(0,0,0,.35);
+    margin-bottom: 34px;
+  }
+  .letter p + p { margin-top: 14px; }
+  .sign { font-family: 'Great Vibes', cursive; font-size: 1.9rem; color: var(--gold); margin-top: 16px; }
+
+  .btn {
+    border: none; cursor: pointer;
+    font-family: inherit; font-weight: 700; font-size: 1.1rem;
+    padding: 16px 38px;
+    border-radius: 50px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    box-shadow: 0 0 0 0 rgba(200,16,46,.7), 0 8px 24px rgba(0,0,0,.4);
+    animation: pulse 2s infinite;
+    transition: transform .15s;
+  }
+  .btn:active { transform: scale(.95); }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(245,201,106,.6), 0 8px 24px rgba(0,0,0,.4); }
+    70% { box-shadow: 0 0 0 18px rgba(245,201,106,0), 0 8px 24px rgba(0,0,0,.4); }
+    100% { box-shadow: 0 0 0 0 rgba(245,201,106,0), 0 8px 24px rgba(0,0,0,.4); }
+  }
+
+  /* Geschenkbox */
+  .gift { position: relative; width: 170px; height: 170px; margin: 40px 0 30px; cursor: pointer; }
+  .gift .box {
+    position: absolute; bottom: 0; left: 10px; width: 150px; height: 110px;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    border-radius: 6px;
+    box-shadow: inset 0 -10px 20px rgba(0,0,0,.25), 0 15px 30px rgba(0,0,0,.4);
+  }
+  .gift .lid {
+    position: absolute; top: 30px; left: 0; width: 170px; height: 38px;
+    background: linear-gradient(135deg, #e01a3a, var(--red));
+    border-radius: 6px;
+    box-shadow: 0 6px 12px rgba(0,0,0,.3);
+    transition: transform .8s cubic-bezier(.5,-0.4,.5,1.4), opacity .8s;
+    z-index: 3;
+  }
+  .gift .ribbon-v { position: absolute; left: 50%; transform: translateX(-50%); width: 22px; height: 100%; background: var(--gold); }
+  .gift .bow {
+    position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+    font-size: 48px; line-height: 1;
+  }
+  .gift.wiggle { animation: wiggle 1.6s ease-in-out infinite; }
+  @keyframes wiggle {
+    0%, 60%, 100% { transform: rotate(0); }
+    65% { transform: rotate(-6deg); } 70% { transform: rotate(6deg); }
+    75% { transform: rotate(-4deg); } 80% { transform: rotate(4deg); }
+  }
+  .gift.open .lid { transform: translateY(-120px) rotate(-25deg); opacity: 0; }
+  .gift.open { animation: none; }
+  .hint { opacity: .75; font-size: .95rem; }
+
+  /* Gutschein */
+  .voucher {
+    width: 100%;
+    background: linear-gradient(145deg, #ffffff, #fdf6e3);
+    color: #222;
+    border-radius: 22px;
+    padding: 30px 24px 26px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5), 0 0 60px rgba(245,201,106,.25);
+    overflow: hidden;
+  }
+  .voucher::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.8) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: gleam 3.5s ease-in-out 1s infinite;
+  }
+  @keyframes gleam { 0% { transform: translateX(-100%); } 40%, 100% { transform: translateX(100%); } }
+  .voucher .tag {
+    display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    background: var(--green); color: #fff; padding: 6px 14px; border-radius: 30px; margin-bottom: 14px;
+  }
+  .voucher .shop { font-size: 1.15rem; font-weight: 700; color: #444; }
+  .voucher .amount { font-size: 3.4rem; font-weight: 700; color: var(--red); margin: 6px 0 18px; }
+  .code-box {
+    position: relative;
+    border: 2px dashed #c9a24a; border-radius: 14px;
+    padding: 14px 10px;
+    font-family: 'Courier New', monospace; font-weight: 700;
+    font-size: clamp(1rem, 5vw, 1.25rem); letter-spacing: .08em;
+    background: #fffaf0; word-break: break-all;
+  }
+  .copy {
+    margin-top: 16px; border: none; cursor: pointer;
+    font-family: inherit; font-weight: 700; font-size: 1rem;
+    padding: 12px 26px; border-radius: 40px;
+    background: var(--green); color: #fff;
+  }
+  .copy.done { background: #2e7d32; }
+  .redeem { margin-top: 14px; font-size: .85rem; color: #666; line-height: 1.5; }
+  .after { margin-top: 30px; font-size: 1.05rem; line-height: 1.6; }
+
+  .sparkle {
+    position: fixed; pointer-events: none; z-index: 5;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold-light);
+    box-shadow: 0 0 10px 3px var(--gold);
+    animation: sparkle 1s ease-out forwards;
+  }
+  @keyframes sparkle { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); } }
+
+  .twinkle {
+    position: fixed; z-index: 1; pointer-events: none; color: var(--gold-light);
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.1); } }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<main>
+  <!-- Schritt 1: Brief -->
+  <section class="step active" id="step1">
+    <h1>Frohe Weihnachten</h1>
+    <div class="name" id="nameEl"></div>
+    <div class="letter" id="letterEl"></div>
+    <button class="btn" onclick="goTo(2)">Weiter 🎄</button>
+  </section>
+
+  <!-- Schritt 2: Geschenk -->
+  <section class="step" id="step2">
+    <h1>Für dich</h1>
+    <div class="gift wiggle" id="gift" onclick="openGift()">
+      <div class="box"><div class="ribbon-v"></div></div>
+      <div class="lid"><div class="ribbon-v"></div><div class="bow">🎀</div></div>
+    </div>
+    <button class="btn" onclick="openGift()">Öffnen 🎁</button>
+    <p class="hint" style="margin-top:16px">…oder tipp auf das Geschenk</p>
+  </section>
+
+  <!-- Schritt 3: Gutschein -->
+  <section class="step" id="step3">
+    <div class="voucher">
+      <span class="tag">Geschenkgutschein</span>
+      <div class="shop" id="shopEl"></div>
+      <div class="amount" id="amountEl"></div>
+      <div class="code-box" id="codeEl"></div>
+      <button class="copy" id="copyBtn" onclick="copyCode()">Code kopieren</button>
+      <p class="redeem" id="redeemEl"></p>
+    </div>
+    <p class="after" id="afterEl"></p>
+  </section>
+</main>
+
+<script>
+/* =========================================================
+   HIER ANPASSEN ✏️
+   ========================================================= */
+const CONFIG = {
+  name: "Ein kleines Geschenk für dich",
+  letter: [
+    "Ich wünsche dir frohe Weihnachten und ein paar entspannte Tage mit viel gutem Essen, Ruhe und schönen Momenten.",
+    "Weil ich nicht genau wusste, was du dir wünschst, darfst du dir dieses Jahr einfach selbst was aussuchen. Viel Spaß damit!"
+  ],
+  signature: "Mads",
+  shop: "Amazon-Gutschein",
+  amount: "25 €",
+  code: "XXXX-XXXXXX-XXXX",
+  redeemHint: "Einlösen unter amazon.de → Konto → Gutschein einlösen",
+  afterText: "Ich hoffe, du findest was Schönes! ❤️"
+};
+/* ========================================================= */
+
+document.getElementById('nameEl').textContent = CONFIG.name;
+const letterEl = document.getElementById('letterEl');
+CONFIG.letter.forEach(t => { const p = document.createElement('p'); p.textContent = t; letterEl.appendChild(p); });
+const sig = document.createElement('div'); sig.className = 'sign'; sig.textContent = CONFIG.signature; letterEl.appendChild(sig);
+document.getElementById('shopEl').textContent = CONFIG.shop;
+document.getElementById('amountEl').textContent = CONFIG.amount;
+document.getElementById('codeEl').textContent = CONFIG.code;
+document.getElementById('redeemEl').textContent = CONFIG.redeemHint;
+document.getElementById('afterEl').textContent = CONFIG.afterText;
+
+function goTo(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step' + n).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let opened = false;
+function openGift() {
+  if (opened) return;
+  opened = true;
+  const gift = document.getElementById('gift');
+  gift.classList.remove('wiggle');
+  gift.classList.add('open');
+  const r = gift.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, 60);
+  setTimeout(() => { goTo(3); confetti(); }, 1100);
+}
+
+function copyCode() {
+  const btn = document.getElementById('copyBtn');
+  const done = () => { btn.textContent = 'Kopiert ✓'; btn.classList.add('done'); };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(CONFIG.code).then(done).catch(fallback);
+  } else fallback();
+  function fallback() {
+    const ta = document.createElement('textarea'); ta.value = CONFIG.code;
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    ta.remove();
+  }
+}
+
+/* Sparkles beim Antippen */
+function burst(x, y, count) {
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 120;
+    s.style.left = x + 'px'; s.style.top = y + 'px';
+    s.style.setProperty('--dx', Math.cos(a) * d + 'px');
+    s.style.setProperty('--dy', Math.sin(a) * d + 'px');
+    if (Math.random() > .5) s.style.background = '#fff';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1000);
+  }
+}
+document.addEventListener('pointerdown', e => burst(e.clientX, e.clientY, 10));
+
+/* Funkelnde Sterne im Hintergrund */
+for (let i = 0; i < 14; i++) {
+  const t = document.createElement('div');
+  t.className = 'twinkle';
+  t.textContent = '✦';
+  t.style.left = Math.random() * 100 + 'vw';
+  t.style.top = Math.random() * 100 + 'vh';
+  t.style.fontSize = (8 + Math.random() * 14) + 'px';
+  t.style.animationDelay = (Math.random() * 3) + 's';
+  document.body.appendChild(t);
+}
+
+/* Schnee + Konfetti */
+const canvas = document.getElementById('snow');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+resize(); addEventListener('resize', resize);
+
+const flakes = Array.from({ length: 90 }, () => ({
+  x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+  r: 1 + Math.random() * 3, s: .4 + Math.random() * 1.2, w: Math.random() * Math.PI * 2
+}));
+let confs = [];
+function confetti() {
+  const colors = ['#c8102e', '#f5c96a', '#ffffff', '#0f5132', '#fff1c9'];
+  for (let i = 0; i < 160; i++) {
+    confs.push({
+      x: W / 2, y: H / 3,
+      vx: (Math.random() - .5) * 14, vy: -Math.random() * 12 - 4,
+      size: 5 + Math.random() * 6, rot: Math.random() * 360, vr: (Math.random() - .5) * 15,
+      c: colors[Math.floor(Math.random() * colors.length)], life: 0
+    });
+  }
+}
+function loop() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,.85)';
+  for (const f of flakes) {
+    f.y += f.s; f.w += .01; f.x += Math.sin(f.w) * .5;
+    if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+  }
+  confs = confs.filter(c => c.life < 220 && c.y < H + 20);
+  for (const c of confs) {
+    c.vy += .25; c.vx *= .99; c.x += c.vx; c.y += c.vy; c.rot += c.vr; c.life++;
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot * Math.PI / 180);
+    ctx.fillStyle = c.c; ctx.fillRect(-c.size / 2, -c.size / 4, c.size, c.size / 2);
+    ctx.restore();
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>

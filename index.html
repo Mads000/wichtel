@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1a2e">
 <title>Frohe Weihnachten ✨</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -15,11 +16,13 @@
     --night: #0b1a2e;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #0b1a2e; }
   html, body { height: 100%; }
   body {
     font-family: 'Quicksand', sans-serif;
     color: #fff;
-    background: radial-gradient(ellipse at top, #1d3557 0%, var(--night) 60%, #050c17 100%);
+    background: radial-gradient(ellipse at top, #1d3557 0%, var(--night) 60%, #050c17 100%) fixed;
+    background-color: #0b1a2e;
     overflow-x: hidden;
     min-height: 100vh;
   }

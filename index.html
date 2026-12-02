@@ -157,6 +157,7 @@
     padding: 12px 26px; border-radius: 40px;
     background: var(--green); color: #fff;
   }
+  .redeem-link { display: inline-block; text-decoration: none; font-size: 1.1rem; padding: 14px 30px; }
   .copy.done { background: #2e7d32; }
   .redeem { margin-top: 14px; font-size: .85rem; color: #666; line-height: 1.5; }
   .after { margin-top: 30px; font-size: 1.05rem; line-height: 1.6; }
@@ -206,8 +207,7 @@
       <span class="tag">Geschenkgutschein</span>
       <div class="shop" id="shopEl"></div>
       <div class="amount" id="amountEl"></div>
-      <div class="code-box" id="codeEl"></div>
-      <button class="copy" id="copyBtn" onclick="copyCode()">Code kopieren</button>
+      <a class="copy redeem-link" id="linkBtn" target="_blank" rel="noopener">Gutschein einlösen 🎁</a>
       <p class="redeem" id="redeemEl"></p>
     </div>
     <p class="after" id="afterEl"></p>
@@ -219,16 +219,17 @@
    HIER ANPASSEN ✏️
    ========================================================= */
 const CONFIG = {
-  name: "Ein kleines Geschenk für dich",
+  name: "Scan erfolgreich – willkommen beim digitalen Teil deines Geschenks!",
   letter: [
-    "Ich wünsche dir frohe Weihnachten und ein paar entspannte Tage mit viel gutem Essen, Ruhe und schönen Momenten.",
-    "Weil ich nicht genau wusste, was du dir wünschst, darfst du dir dieses Jahr einfach selbst was aussuchen. Viel Spaß damit!"
+    "Weil in Tobit.Town ohne QR-Code bekanntlich nichts läuft, wartet hier das eigentliche Highlight auf dich: ein Gutschein für deine nächste kleine Auszeit oder genau das, worauf du gerade Lust hast.",
+    "Viel Spaß beim Einlösen, frohe Weihnachten und eine entspannte Zeit!",
+    "Viele Grüße"
   ],
   signature: "Mads",
   shop: "Amazon-Gutschein",
-  amount: "25 €",
-  code: "XXXX-XXXXXX-XXXX",
-  redeemHint: "Einlösen unter amazon.de → Konto → Gutschein einlösen",
+  amount: "10 €",
+  link: "https://www.amazon.de/g/KJNNKBL55SA68Z",
+  redeemHint: "Einfach auf den Button tippen, bei Amazon anmelden und auf „Einlösen“ klicken.",
   afterText: "Ich hoffe, du findest was Schönes! ❤️"
 };
 /* ========================================================= */
@@ -239,7 +240,7 @@ CONFIG.letter.forEach(t => { const p = document.createElement('p'); p.textConten
 const sig = document.createElement('div'); sig.className = 'sign'; sig.textContent = CONFIG.signature; letterEl.appendChild(sig);
 document.getElementById('shopEl').textContent = CONFIG.shop;
 document.getElementById('amountEl').textContent = CONFIG.amount;
-document.getElementById('codeEl').textContent = CONFIG.code;
+document.getElementById('linkBtn').href = CONFIG.link;
 document.getElementById('redeemEl').textContent = CONFIG.redeemHint;
 document.getElementById('afterEl').textContent = CONFIG.afterText;
 
@@ -261,19 +262,6 @@ function openGift() {
   setTimeout(() => { goTo(3); confetti(); }, 1100);
 }
 
-function copyCode() {
-  const btn = document.getElementById('copyBtn');
-  const done = () => { btn.textContent = 'Kopiert ✓'; btn.classList.add('done'); };
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(CONFIG.code).then(done).catch(fallback);
-  } else fallback();
-  function fallback() {
-    const ta = document.createElement('textarea'); ta.value = CONFIG.code;
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); done(); } catch (e) {}
-    ta.remove();
-  }
-}
 
 /* Sparkles beim Antippen */
 function burst(x, y, count) {
